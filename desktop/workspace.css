@@ -289,6 +289,22 @@
 .shell .version {
   margin-top: 12px;
 }
+.update-panel {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid #dedede;
+  border-radius: 10px;
+  display: grid;
+  gap: 12px;
+  background: #fafafa;
+}
+.update-notes {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 160px;
+  overflow: auto;
+  margin: 8px 0;
+}
 .shell header > .ant-btn {
   flex-shrink: 0;
 }

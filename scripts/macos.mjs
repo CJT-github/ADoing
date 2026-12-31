@@ -28,7 +28,8 @@ try {
         )
       }
     run('iconutil', '-c', 'icns', icons, '-o', 'src-tauri/icons/icon.icns')
-    run('node_modules/.bin/tauri', 'build', '--bundles', 'app,dmg')
+    const config = process.env.ADOING_BUILD_UPDATE === '1' ? ['--config', 'src-tauri/update.json'] : []
+    run('node_modules/.bin/tauri', 'build', '--bundles', 'app,dmg', ...config)
   } else {
     assert.equal(process.argv[2], 'test')
     const arch = process.arch === 'arm64' ? 'aarch64' : 'x64'

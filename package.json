@@ -1,7 +1,7 @@
 {
   "name": "adoing",
   "private": true,
-  "version": "0.12.0",
+  "version": "0.13.0",
   "type": "module",
   "engines": {
     "node": ">=24"
@@ -17,6 +17,9 @@
     "install:test:mac": "node scripts/macos.mjs test",
     "install:test:win": "powershell -NoProfile -File scripts/desktop.ps1 install-test",
     "bundle": "powershell -NoProfile -File scripts/desktop.ps1 release",
+    "bundle:update": "node scripts/update-release.mjs build",
+    "update:manifest": "node scripts/update-release.mjs manifest",
+    "update:smoke": "npm run ui && node scripts/update-smoke.mjs",
     "service:build": "powershell -NoProfile -File scripts/desktop.ps1 service",
     "service:unix": "npm run ui && cargo build --release --locked --manifest-path src-tauri/Cargo.toml --no-default-features --target-dir .cache/service",
     "desktop:test": "powershell -NoProfile -File scripts/desktop.ps1 test",

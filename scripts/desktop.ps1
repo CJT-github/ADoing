@@ -42,6 +42,9 @@ switch ($Mode) {
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     & "$PSScriptRoot/install-smoke.ps1"
   }
-  "release" { npx tauri build }
+  "release" {
+    if ($env:ADOING_BUILD_UPDATE -eq "1") { npx tauri build --config src-tauri/update.json }
+    else { npx tauri build }
+  }
 }
 exit $LASTEXITCODE

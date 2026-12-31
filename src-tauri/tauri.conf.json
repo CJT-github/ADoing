@@ -1,7 +1,15 @@
 {
   "productName": "ADoing",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "identifier": "local.adoing.desktop",
+  "plugins": {
+    "updater": {
+      "endpoints": ["https://github.com/CJT-github/ADoing/releases/latest/download/latest.json"],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDNBQ0JBOEIwRERFQTA2QTUKUldTbEJ1cmRzS2pMT3N1UXgwVUc3RnJKbkJyTUl2bEdLZU16eXFOSDJsSFJCNFNpTmRqSytHK3IK",
+      "requireSignedVersion": true,
+      "windows": { "installMode": "passive" }
+    }
+  },
   "build": {
     "frontendDist": "../dist",
     "beforeBuildCommand": "npm run ui",

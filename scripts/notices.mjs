@@ -82,7 +82,7 @@ for (const [path, p] of Object.entries(npm))
 writeFileSync(
   'src-tauri/THIRD_PARTY_NOTICES.txt',
   [
-    'ADoing 0.11.0 | Third-party software',
+    'ADoing ' + npm[''].version + ' | Third-party software',
     'Dependency inventory (including build dependencies), with available notices and license texts. Unmodified Rust crate sources are available at https://crates.io/crates/{name}/{version}.',
     ...list.sort(),
     '',

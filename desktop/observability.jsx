@@ -340,8 +340,10 @@ export function TaskTags({ t, send, disabled }) {
 import guide from '../README.md?raw'
 import pkg from '../package.json'
 import { native } from './shared'
+import { UpdateControls } from './updates'
 export function About({ logo, inline = false }) {
   const [open, set] = useState(false)
+  const { updates } = useContext(Context)
   const content = (
     <>
       <Space>
@@ -354,6 +356,7 @@ export function About({ logo, inline = false }) {
         </div>
       </Space>
       <p>{tr('连接本地 Git 仓库，设定模型与角色，使用智能对话规划并交接任务。')}</p>
+      {native && <UpdateControls {...updates} />}
       <details>
         <summary>{tr('使用指南')} · 简体中文</summary>
         <pre className="recordText serviceLog">{guide}</pre>
@@ -370,7 +373,8 @@ export function About({ logo, inline = false }) {
         onClick={() => set(true)}
       >
         <i />
-        {tr('本地工作台')} <span>v{pkg.version}</span>
+        {tr(updates.release ? '发现新版本' : '本地工作台')}
+        <span>v{updates.release?.version || pkg.version}</span>
       </button>
       <Modal title={tr('关于 ADoing')} open={open} footer={null} onCancel={() => set(false)} width={710}>
         {content}

@@ -25,6 +25,8 @@ mod stream;
 mod tests;
 mod tools;
 mod transport;
+#[cfg(feature = "desktop")]
+mod updates;
 mod wire;
 mod workflow;
 use anyhow::{ensure, Result};
@@ -109,6 +111,8 @@ fn main() {
     #[cfg(feature = "desktop")]
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .manage(updates::Pending::default())
         .manage(app.clone())
         .manage(browser::Gateway::default())
         .setup(|app| {
@@ -121,6 +125,8 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![
             request,
+            updates::check_update,
+            updates::install_update,
             browser::open_browser,
             browser::sample_window
         ])

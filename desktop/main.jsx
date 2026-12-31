@@ -50,6 +50,7 @@ import { Memory, Files, Timeline } from './resources'
 import { Conversations, Overview } from './conversations'
 import { alertsFor, notice, notificationSound, target, mainAlerts } from './notifications'
 import { Panel } from './settings'
+import { UpdateProgress, useUpdates } from './updates'
 import { Task } from './task'
 import { Bell } from './messages'
 import { Onboarding } from './onboarding'
@@ -173,6 +174,7 @@ function NoProject({ page, connect }) {
   )
 }
 function Shell() {
+  const updates = useUpdates()
   const [current, pick] = useState('')
   const [spotlight, point] = useState(null)
   const openChat = (id, message) => {
@@ -520,6 +522,7 @@ function Shell() {
   }
   const home = !project || page === '项目总览'
   const actions = {
+    updates,
     state,
     project,
     task,
@@ -557,6 +560,7 @@ function Shell() {
   )
   return (
     <Context.Provider value={actions}>
+      {updates.progress && <UpdateProgress {...updates} />}
       <Onboarding loaded={loaded} />
       <div className="shell">
         <aside>

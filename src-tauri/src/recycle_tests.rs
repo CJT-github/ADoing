@@ -62,6 +62,8 @@ fn trashing_a_running_task_stops_only_that_task() -> Result<()> {
     let b = candidate(&x, "B", &node("setTimeout(()=>{},1500)"));
     x.app.action(json!({"op":"check","id":a["id"]}))?;
     arrived(&marker(&a, "A"));
+    #[cfg(feature = "desktop")]
+    assert!(x.app.update_guard().is_err(), "运行中的任务应阻止更新");
     x.app.action(json!({"op":"check","id":b["id"]}))?;
     let start = Instant::now();
     let removed = x
@@ -208,6 +210,8 @@ fn trashing_stops_preview_and_running_command() -> Result<()> {
         .app
         .action(json!({"op":"preview","id":t["id"],"cmd":server}))?;
     let url = field(&live["preview"], "url").to_string();
+    #[cfg(feature = "desktop")]
+    assert!(x.app.update_guard().is_err(), "预览应阻止更新");
     let start = Instant::now();
     while !serving(&url) {
         assert!(start.elapsed() < Duration::from_secs(20), "预览未启动");

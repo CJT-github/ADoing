@@ -14,6 +14,8 @@ use std::{
 };
 
 pub struct Desk {
+    #[cfg(feature = "desktop")]
+    update_gate: std::sync::RwLock<()>,
     pub home: PathBuf,
     journal: crate::journal::Journal,
     state: Mutex<V>,
@@ -221,6 +223,8 @@ impl Desk {
         let journal = crate::journal::Journal::new(home.join("logs"));
         journal.event("startup", true, 0);
         let app = Arc::new(Self {
+            #[cfg(feature = "desktop")]
+            update_gate: Default::default(),
             journal,
             home,
             state: Mutex::new(state),
@@ -310,7 +314,22 @@ impl Desk {
         }
         self.previews.lock().unwrap().clear();
     }
+    // The same gate covers requests from the desktop and the shared browser.
+    #[cfg(feature = "desktop")]
+    pub fn update_guard(&self) -> Result<std::sync::RwLockWriteGuard<'_, ()>, &'static str> {
+        let busy = "请等待当前操作完成，停止运行中的任务和预览后再更新。";
+        let guard = self.update_gate.try_write().map_err(|_| busy)?;
+        if !self.jobs.lock().unwrap().is_empty() || !self.previews.lock().unwrap().is_empty() {
+            return Err(busy);
+        }
+        Ok(guard)
+    }
     pub fn action(self: &Arc<Self>, d: V) -> Result<V> {
+        #[cfg(feature = "desktop")]
+        let _guard = self
+            .update_gate
+            .try_read()
+            .map_err(|_| anyhow::anyhow!("正在安装更新"))?;
         let event = match field(&d, "op") {
             "serviceLog" => return Ok(json!(self.journal.read(d["full"] == true)?)),
             "state" | "skillFile" | "monitor" | "shot" | "material" | "prototype"

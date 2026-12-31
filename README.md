@@ -1,4 +1,12 @@
-# ADoing Desktop 0.12.0
+# ADoing Desktop 0.13.0
+
+## 桌面端一键更新
+
+打开左下角的版本号，或进入「全局设置 → 关于 ADoing」。桌面端启动时及每 6 小时从 GitHub Releases 检查一次正式版，也可以点击「检查更新」。检查只请求版本清单，未发布清单或网络不可用时可稍后重试。浏览器和独立服务没有安装入口。
+
+发现新版本后，先保存草稿、结束任务和预览，再点「一键更新」。下载完成并通过签名与版本校验后，应用会安装并重启。工作台数据保留在原目录。Windows 请使用安装版，macOS 请先把应用移到「应用程序」。首次使用需手动安装带更新功能的版本。
+
+发布维护者请参考[签名构建和发布流程](RELEASE.md)。
 
 ## Anthropic Messages 连接与 404 排查
 
@@ -113,7 +121,7 @@ Windows x64 本地 AI 开发工作台。Rust 负责数据存储、Git、进程�
 
 ## 安装和首次使用
 
-1. 运行 `ADoing_0.12.0_x64-setup.exe` 安装到当前 Windows 账户。也可以解压便携包并启动 `ADoing.exe`。需要 WebView2 Runtime、PATH 中的 Git for Windows 2.43 或更高版本。浏览器验收使用已安装的 Edge 或 Chrome。
+1. 从 [GitHub Releases](https://github.com/CJT-github/ADoing/releases/latest) 下载并运行 `ADoing_0.13.0_x64-setup.exe` 安装到当前 Windows 账户。首次使用安装版前请退出便携版。需要 WebView2 Runtime、PATH 中的 Git for Windows 2.43 或更高版本。浏览器验收使用已安装的 Edge 或 Chrome。
 2. 在「模型与角色」配置模型。已有 Codex CLI 登录时可直接使用默认分配。默认从用户 npm 全局安装位置或 PATH 上的 `codex.exe` 调用，需支持 `exec --json --ephemeral` 及子代理开关。模型功能可选，手动流程无需账号。
 3. 选择已有首次提交的可信 Git 仓库根目录，打开本地分支。创建工作区前请提交或自行保存当前改动。
 4. 在「项目设置」记录约定、测试命令和预览命令。新任务会继承默认测试命令。先创建任务，讨论需求和制定计划，确认后创建分支和工作区。
