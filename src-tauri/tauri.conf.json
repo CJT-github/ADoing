@@ -1,0 +1,40 @@
+{
+  "productName": "ADoing",
+  "version": "0.12.0",
+  "identifier": "local.adoing.desktop",
+  "build": {
+    "frontendDist": "../dist",
+    "beforeBuildCommand": "npm run ui",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "npm run ui:dev"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "ADoing",
+        "width": 1320,
+        "height": 860,
+        "minWidth": 940,
+        "minHeight": 640,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost 'self'; img-src 'self' asset: data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "resources": ["THIRD_PARTY_NOTICES.txt"],
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico", "icons/icon.png"],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["SimpChinese", "English"],
+        "displayLanguageSelector": true
+      }
+    }
+  }
+}

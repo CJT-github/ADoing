@@ -1,0 +1,41 @@
+{
+  "name": "adoing",
+  "private": true,
+  "version": "0.12.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "npm run desktop",
+    "dev": "npm run desktop",
+    "test": "node --test test/*.test.js",
+    "ui": "vite build",
+    "ui:dev": "vite --port 1420 --strictPort",
+    "desktop": "powershell -NoProfile -File scripts/desktop.ps1 dev",
+    "bundle:mac": "node scripts/macos.mjs build",
+    "install:test:mac": "node scripts/macos.mjs test",
+    "install:test:win": "powershell -NoProfile -File scripts/desktop.ps1 install-test",
+    "bundle": "powershell -NoProfile -File scripts/desktop.ps1 release",
+    "service:build": "powershell -NoProfile -File scripts/desktop.ps1 service",
+    "service:unix": "npm run ui && cargo build --release --locked --manifest-path src-tauri/Cargo.toml --no-default-features --target-dir .cache/service",
+    "desktop:test": "powershell -NoProfile -File scripts/desktop.ps1 test",
+    "desktop:smoke": "powershell -NoProfile -File scripts/desktop.ps1 ui-test",
+    "web": "powershell -NoProfile -File scripts/desktop.ps1 web",
+    "legacy:web": "node server.js"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.3.4",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "antd": "^6.7.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
+    "playwright-core": "^1.65.0",
+    "prettier": "^3.10.3",
+    "vite": "^7.3.8"
+  }
+}

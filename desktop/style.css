@@ -1,0 +1,523 @@
+:root {
+  color-scheme: light;
+  accent-color: #111;
+  font:
+    14px 'Segoe UI',
+    'Microsoft YaHei',
+    sans-serif;
+  color: #111111;
+  background: #fafafa;
+  font-synthesis: none;
+}
+::selection {
+  background: #222;
+  color: white;
+}
+* {
+  box-sizing: border-box;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+button:focus-visible {
+  outline: 2px solid #6b6b6b;
+  outline-offset: 2px;
+}
+aside button:focus-visible {
+  outline-color: #aaa;
+}
+.shell {
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr);
+  height: 100vh;
+  overflow: hidden;
+}
+aside {
+  background: #101010;
+  color: #d4d4d4;
+  display: flex;
+  flex-direction: column;
+  padding: 0 13px 18px;
+  overflow: auto;
+}
+.brand {
+  display: flex;
+  height: 68px;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: 17px;
+  font-weight: 600;
+  padding-left: 10px;
+}
+.brand img {
+  width: 26px;
+}
+.nav,
+.proj,
+.dashed {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  padding: 11px 16px;
+  border-radius: 8px;
+  gap: 13px;
+  min-height: 42px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nav .anticon {
+  font-size: 17px;
+}
+.nav:hover,
+.proj:hover,
+.dashed:hover {
+  background: #272727;
+  color: white;
+}
+.nav.on,
+.nav.on:hover {
+  background: #ffffff;
+  color: #111111;
+  font-weight: 600;
+}
+.nav.on .anticon {
+  color: #111111;
+}
+.overline {
+  margin: 25px 11px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #a3a3a3;
+}
+.overline span {
+  font: 12px Consolas;
+}
+.overline button {
+  margin-left: auto;
+  padding: 4px;
+}
+.overline button:hover {
+  color: #ffffff;
+}
+.projects {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 65px;
+}
+.proj {
+  font-size: 13px;
+}
+i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: #929292;
+}
+.here {
+  color: white;
+  background: #272727;
+}
+.here i,
+.version i {
+  background: #ffffff;
+}
+.dashed {
+  border: 1px dashed #555555;
+  color: #bdbdbd;
+  font-size: 13px;
+}
+.bottom {
+  border-top: 1px solid #323232;
+  padding-top: 14px;
+}
+.version {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: #aeaeae;
+  font-size: 12px;
+  margin: 20px 13px 0;
+}
+.version span {
+  margin-left: auto;
+  font: 12px Consolas;
+}
+main {
+  min-width: 0;
+  overflow: auto;
+}
+header,
+.row,
+.stats,
+.laneTitle,
+.num,
+.actions,
+.path {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  height: 64px;
+  border-bottom: 1px solid #e6e6e6;
+  z-index: 3;
+  padding: 0 3.4%;
+  font-size: 13px;
+}
+header > .anticon {
+  font-size: 10px;
+  color: #949494;
+}
+.crumb,
+.muted,
+small {
+  color: #666666;
+}
+.spacer {
+  flex: 1;
+}
+.canvas {
+  padding: 22px 3.4% 45px;
+  margin: 0 auto;
+  max-width: 1900px;
+}
+.welcome {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+.hero {
+  background: linear-gradient(105deg, #fff 30%, #f3f3f3);
+  border: 1px solid #dedede;
+  border-radius: 19px;
+  min-height: 270px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  padding: 32px 4.5%;
+}
+.copy {
+  z-index: 1;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #4a4a4a;
+  font: 600 11px Consolas;
+  letter-spacing: 1.8px;
+}
+.eyebrow i {
+  background: #111111;
+}
+.hero > svg {
+  position: absolute;
+  width: 40%;
+  max-height: 100%;
+  right: 3%;
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 90%, transparent);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 14px 0 8px;
+  color: #0b0b0b;
+}
+p {
+  color: #565656;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  margin: 8px 0 16px;
+}
+.hero p {
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+.hero button {
+  font-size: 14px;
+  height: 42px;
+}
+.sectiontitle {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 24px 0 12px;
+}
+.guides {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.guides > div {
+  padding: 23px 8%;
+  border: 1px solid #e1e1e1;
+  background: #fff;
+  border-radius: 14px;
+}
+.num {
+  justify-content: space-between;
+  color: #767676;
+  font: 14px Consolas;
+}
+.num .anticon {
+  color: #111111;
+  font-size: 21px;
+  background: #f2f2f2;
+  border-radius: 10px;
+  padding: 10px;
+}
+h2 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 3px;
+}
+h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 16px 0 8px;
+  overflow-wrap: anywhere;
+}
+.guides p {
+  font-size: 13px;
+  margin: 0;
+}
+.stats {
+  font-size: 13px;
+  gap: 18px;
+  margin: 16px 0;
+  color: #606060;
+}
+.stats span + span {
+  border-left: 1px solid #d6d6d6;
+  padding-left: 18px;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+.lane {
+  background: #f1f1f1;
+  border-radius: 13px;
+  padding: 12px;
+  min-height: clamp(300px, 56vh, 860px);
+}
+.laneTitle {
+  font-weight: 600;
+  padding: 4px;
+  margin-bottom: 14px;
+}
+.laneTitle .anticon {
+  font-size: 16px;
+  color: #191919;
+}
+.laneTitle .count {
+  margin-left: auto;
+  font: 13px Consolas;
+  color: #606060;
+  padding: 2px 6px;
+  background: #fff;
+  border-radius: 5px;
+}
+.none {
+  border: 1px dashed #d2d2d2;
+  border-radius: 8px;
+  text-align: center;
+  color: #686868;
+  font-size: 13px;
+  padding: 27px 0;
+  margin-bottom: 8px;
+}
+.card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: white;
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 1px 4px #0000000d;
+  border: 1px solid #dedede;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+.card:hover {
+  border-color: #888888;
+}
+.card h3 {
+  margin: 12px 0 5px;
+}
+.card p {
+  font-size: 13px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card .row {
+  font-size: 11px;
+  color: #626262;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.card .ant-progress {
+  margin-bottom: 10px;
+}
+.tab {
+  margin: 18px 0;
+}
+.field {
+  margin: 17px 0;
+}
+.label {
+  font-weight: 550;
+  margin-bottom: 8px;
+}
+.field small,
+.attach {
+  display: block;
+  font-size: 12px;
+  color: #666666;
+  margin-top: 6px;
+}
+.field .ant-select {
+  width: 100%;
+}
+.attach input {
+  display: block;
+  margin-top: 12px;
+}
+article {
+  padding: 16px 0;
+  border-bottom: 1px solid #e4e4e4;
+}
+pre,
+code {
+  font:
+    13px/1.72 Consolas,
+    'Microsoft YaHei',
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+pre {
+  margin: 8px 0 12px;
+}
+.patch {
+  background: #111111;
+  color: #eeeeee;
+  border-radius: 12px;
+  padding: 20px;
+  overflow: auto;
+  max-height: 66vh;
+}
+.plus {
+  color: #fff;
+  background: #343434;
+  box-shadow: inset 3px 0 #fafafa;
+}
+.minus {
+  color: #cdcdcd;
+  border-left: 3px dotted #999;
+}
+.patch div {
+  padding: 0 10px;
+}
+.patch .minus {
+  padding-left: 7px;
+}
+.ant-tag.verified,
+.ant-tag.needs-action {
+  background: #161616;
+  border-color: #161616;
+  color: white;
+}
+.ant-alert-error {
+  border-left: 4px solid #161616;
+}
+.ant-btn-dangerous:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.path {
+  background: #f4f4f4;
+  padding: 9px 15px;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+  border-radius: 10px;
+  margin: 18px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 550;
+}
+details {
+  margin: 18px 0;
+}
+.check {
+  padding: 6px 0;
+}
+.actions,
+.step {
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+.step {
+  flex-wrap: nowrap;
+}
+.title {
+  word-break: break-all;
+  max-width: 390px;
+}
+.ant-alert {
+  margin-bottom: 16px;
+}
+.ant-drawer-body {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1120px) {
+  .shell {
+    grid-template-columns: 186px minmax(0, 1fr);
+  }
+  .board {
+    gap: 8px;
+  }
+  .lane {
+    padding: 8px;
+  }
+  .canvas {
+    padding-left: 2.5%;
+    padding-right: 2.5%;
+  }
+  .hero p {
+    font-size: 13px;
+  }
+  .card {
+    padding: 10px;
+  }
+  .guides > div {
+    padding: 18px;
+  }
+}

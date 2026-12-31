@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ADoing · 开发工作台</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <aside>
+      <div class="brand">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M0 29 13 3h7L7 29zm12 0 9-18 10 18H24l-3-6-3 6Z" fill="currentColor" />
+          <circle cx="27" cy="6" r="4" fill="currentColor" /></svg
+        >ADoing
+      </div>
+      <nav>
+        <button data-act="home" id="home">▥　任务看板</button
+        ><button data-act="feed" id="feed">◷　活动记录</button>
+      </nav>
+      <div class="label">本地项目<button data-act="add" aria-label="添加项目">＋</button></div>
+      <div id="projects"></div>
+      <footer>
+        <button data-act="models">⚙　模型设置</button><small><i></i> 本地服务运行中　 v0.1</small>
+      </footer>
+    </aside>
+    <main>
+      <header><span id="crumb"></span><button data-act="add">＋ 添加项目</button></header>
+      <section id="canvas"></section>
+    </main>
+    <dialog></dialog>
+    <output hidden role="status"></output>
+  </body>
+</html>

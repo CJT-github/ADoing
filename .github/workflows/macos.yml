@@ -1,0 +1,25 @@
+name: ADoing macOS checks
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - run: npm run bundle:mac
+      - run: npm run install:test:mac
+      - run: npm run service:unix
+      - run: node scripts/service-smoke.mjs .cache/service/release/adoing
+      - run: node scripts/review-ui.mjs .cache/service/release/adoing liveSkill streaming expansion prototype
+      - run: cargo test --release --locked --manifest-path src-tauri/Cargo.toml

@@ -1,0 +1,37 @@
+[package]
+name = "adoing"
+version = "0.12.0"
+edition = "2021"
+
+[features]
+default = ["desktop"]
+desktop = ["dep:tauri", "dep:tauri-plugin-dialog", "dep:tauri-build"]
+
+[build-dependencies]
+tauri-build = { optional=true, version = "2", features = [] }
+
+[dependencies]
+hyper = { version="1",features= ["server", "http1"] }
+http-body-util = "0.1"
+hyper-util = { version="0.1",features= ["tokio"] }
+tokio = { version="1",features= ["rt", "net", "time"] }
+tauri = { optional=true, version="2", features= [] }
+tauri-plugin-dialog = {optional=true,version="2"}
+serde = { version = "1", features= ["derive"] }
+serde_json = "1"
+uuid = { version="1", features= ["v4"] }
+reqwest = {version="0.12", default-features=false, features= ["blocking", "json", "rustls-tls"] }
+anyhow = "1"
+base64 = "0.22"
+tempfile = "3"
+fs2 = "0.4"
+dunce = "1"
+tungstenite = "0.28"
+[target.'cfg(windows)'.dependencies]
+windows-sys = {version="0.61",features= ["Win32_Security_Cryptography", "Win32_Foundation", "Win32_System_Threading", "Win32_System_JobObjects", "Win32_Security"] }
+
+[profile.dev]
+debug = 0
+[profile.release]
+opt-level = 2
+strip = true
