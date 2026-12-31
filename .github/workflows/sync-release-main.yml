@@ -1,0 +1,58 @@
+name: Sync release to main
+
+on:
+  release:
+    types: [published, released]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-release-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: >-
+      (github.event_name == 'release' && !github.event.release.draft && !github.event.release.prerelease) ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fast-forward main to the published commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          tag="$RELEASE_TAG"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            tag=$(gh api "$repo/releases/latest" --jq .tag_name)
+          fi
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Expected a vX.Y.Z release tag."
+            exit 1
+          fi
+
+          # Resolve annotated and lightweight tags without checking out release code.
+          target=$(gh api "$repo/commits/refs/tags/$tag" --jq .sha)
+          if [[ "$GITHUB_EVENT_NAME" == release && "$target" != "$GITHUB_SHA" ]]; then
+            echo "::error::$tag no longer points to the published commit."
+            exit 1
+          fi
+          main=$(gh api "$repo/git/ref/heads/main" --jq .object.sha)
+          status=$(gh api "$repo/compare/$main...$target" --jq .status)
+          case "$status" in
+            identical|behind)
+              echo "main already contains $tag ($target)." ;;
+            ahead)
+              # GitHub checks fast-forward eligibility again if main moved meanwhile.
+              gh api --method PATCH "$repo/git/refs/heads/main" -f sha="$target" -F force=false --silent
+              echo "Updated main to $tag ($target)." ;;
+            *)
+              echo "::error::Cannot fast-forward main ($main) to $tag ($target). Reconcile the branches before retrying."
+              exit 1 ;;
+          esac
